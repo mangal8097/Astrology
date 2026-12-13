@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      # The JPL kernel is 32 MB and not in git. scripts/fetch_ephemeris.py verifies its SHA-256
+      # and exits non-zero on a mismatch, so a tampered or republished file fails the build.
+      - name: Cache ephemeris kernel
+        uses: actions/cache@v4
+        with:
+          path: data/ephemeris
+          key: de440s-c1c7feeab882263f
+
+      - name: Install
+        run: python -m pip install -e ".[dev,api]"
+
+      - name: Fetch and verify ephemeris
+        run: python scripts/fetch_ephemeris.py
+
+      - name: Lint
+        run: python -m ruff check src tests scripts
+
+      - name: Test
+        run: python -m pytest -q

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RishiDrishti</title>
+<style>
+  :root { --bg:#fbfaf7; --fg:#1d1b16; --muted:#6b675c; --line:#d9d4c7; --accent:#7a3b12; --warn:#8a5a00; --card:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#16140f; --fg:#ece8dc; --muted:#a39e8e; --line:#3a362b; --accent:#e0a36c; --warn:#e0b04a; --card:#1e1b14; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:16px; }
+  h1 { font-size:1.4rem; margin:.2rem 0 0; } h2 { font-size:1.05rem; margin:1.4rem 0 .4rem; color:var(--accent); }
+  .banner { border:1px solid var(--warn); color:var(--warn); padding:.6rem .8rem; border-radius:6px; margin:.8rem 0; font-size:.9rem; }
+  form { display:grid; gap:.6rem; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); background:var(--card); border:1px solid var(--line); padding:.8rem; border-radius:8px; }
+  label { display:flex; flex-direction:column; font-size:.8rem; color:var(--muted); gap:.2rem; }
+  input, select, button { font:inherit; padding:.45rem; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--fg); }
+  button { background:var(--accent); color:var(--bg); border:0; cursor:pointer; align-self:end; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; background:var(--card); } th,td { text-align:left; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  .wheel { display:block; margin:.6rem auto; max-width:440px; width:100%; }
+  .tag { display:inline-block; font-size:.7rem; padding:.05rem .4rem; border:1px solid var(--line); border-radius:99px; color:var(--muted); }
+  pre { background:var(--card); border:1px solid var(--line); padding:.6rem; overflow:auto; font-size:.8rem; border-radius:6px; }
+  #err { color:#b00020; }
+</style>
+</head>
+<body>
+<main>
+  <h1>RishiDrishti</h1>
+  <div class="banner">Jyotisha is shown here as a <b>traditional interpretive framework</b>. Nothing on this page is scientifically established prediction, and no rule has been empirically validated. Do not use it for medical, legal or financial decisions. All calculations come from a deterministic ephemeris, not from a language model.</div>
+
+  <form id="f">
+    <label>API key <input id="key" type="password" autocomplete="off" required></label>
+    <label>Local date-time <input id="dt" type="datetime-local" value="1990-06-15T12:00" required></label>
+    <label>Latitude <input id="lat" type="number" step="any" value="28.6139" required></label>
+    <label>Longitude <input id="lon" type="number" step="any" value="77.2090" required></label>
+    <label>IANA time zone <input id="tz" value="Asia/Kolkata" required></label>
+    <label>Nodes <select id="node"><option>mean</option><option>true</option></select></label>
+    <button>Compute chart</button>
+  </form>
+  <p id="err" role="alert"></p>
+  <div id="out"></div>
+</main>
+<script>
+// All values below come from the API response and are inserted with textContent / DOM nodes, never innerHTML.
+const RASHI = ["Mesha","Vrishabha","Mithuna","Karka","Simha","Kanya","Tula","Vrishchika","Dhanu","Makara","Kumbha","Meena"];
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+const SVG = "http://www.w3.org/2000/svg";
+const svg = (tag, attrs) => { const e = document.createElementNS(SVG, tag); for (const [k,v] of Object.entries(attrs||{})) e.setAttribute(k, v); return e; };
+
+// North-Indian style diamond is the tradition's common display, but a South-Indian fixed-sign grid
+// keeps signs in fixed cells, which is easier to verify against the numbers. Houses are whole-sign.
+const CELL = [[11,0,1,2],[10,null,null,3],[9,null,null,4],[8,7,6,5]]; // rashi index per grid cell
+function drawChart(chart) {
+  const s = svg("svg", {viewBox:"0 0 400 400", class:"wheel", role:"img", "aria-label":"South Indian style chart"});
+  const byRashi = {};
+  for (const [name,p] of Object.entries(chart.planets)) (byRashi[p.position.rashi_index] ||= []).push(name.slice(0,2));
+  CELL.forEach((row, r) => row.forEach((rashi, c) => {
+    if (rashi === null) return;
+    s.append(svg("rect", {x:c*100,y:r*100,width:100,height:100,fill:"none",stroke:"currentColor","stroke-opacity":.4}));
+    const t = svg("text", {x:c*100+6,y:r*100+16,"font-size":11,fill:"currentColor","fill-opacity":.65}); t.textContent = RASHI[rashi]; s.append(t);
+    if (rashi === chart.lagna_rashi) { const l = svg("text", {x:c*100+6,y:r*100+32,"font-size":12,"font-weight":"bold",fill:"currentColor"}); l.textContent = "Lagna"; s.append(l); }
+    const pl = svg("text", {x:c*100+6,y:r*100+60,"font-size":14,fill:"currentColor"}); pl.textContent = (byRashi[rashi]||[]).join(" "); s.append(pl);
+  }));
+  return s;
+}
+function table(headers, rows) {
+  const t = el("table"), h = el("tr"); headers.forEach(x => h.append(el("th", x))); t.append(h);
+  rows.forEach(r => { const tr = el("tr"); r.forEach(x => tr.append(el("td", String(x)))); t.append(tr); });
+  return t;
+}
+$("f").addEventListener("submit", async (ev) => {
+  ev.preventDefault(); $("err").textContent = ""; $("out").replaceChildren();
+  const body = { local_datetime: $("dt").value + ":00", latitude:+$("lat").value, longitude:+$("lon").value, tz_name:$("tz").value, node_type:$("node").value };
+  try {
+    const r = await fetch("/v1/chart", { method:"POST", headers:{"Content-Type":"application/json","X-API-Key":$("key").value}, body:JSON.stringify(body) });
+    const j = await r.json(); if (!r.ok) throw new Error(r.status + ": " + (j.detail ? JSON.stringify(j.detail) : "request failed"));
+    const out = $("out"), pv = j.provenance;
+    out.append(el("h2","Chart (sidereal, whole-sign)"), drawChart(j));
+    out.append(el("h2","Planets"), table(["Planet","Sign","Deg","House","Dignity","Retro","Combust","Nakshatra-pada"],
+      Object.entries(j.planets).map(([n,p]) => [n, RASHI[p.position.rashi_index], p.position.degree_in_rashi.toFixed(3), p.house, p.dignity, p.position.retrograde, p.combust, `${p.position.nakshatra_index}-${p.position.nakshatra_pada}`])));
+    out.append(el("h2","Panchanga"), table(["Element","Value"], Object.entries(j.panchanga)));
+    out.append(el("h2","Mahadasha (Vimshottari)"), table(["Lord","Start (JD)","End (JD)"], j.mahadashas.map(m => [m.lord, m.start_jd.toFixed(1), m.end_jd.toFixed(1)])));
+    out.append(el("h2","Provenance (Mode G: explain every calculation)"), table(["Field","Value"], [
+      ["UTC time", pv.time.utc_iso], ["JD (UT1)", pv.time.jd_ut], ["Delta T (s)", pv.time.delta_t_seconds], ["Ephemeris", pv.ephemeris.name],
+      ["Kernel SHA-256", pv.ephemeris.kernel_sha256], ["Frame", pv.frame], ["Ayanamsha", `${pv.ayanamsha} = ${pv.ayanamsha_value_deg.toFixed(6)} deg`],
+      ["Method", pv.method], ["Precision", pv.precision_note]]));
+    if (j.warnings.length) out.append(el("h2","Warnings"), table(["Warning"], j.warnings.map(w => [w])));
+    out.append(el("h2","Raw JSON"), el("pre", JSON.stringify(j, null, 2)));
+  } catch (e) { $("err").textContent = String(e.message || e); }
+});
+</script>
+</body>
+</html>

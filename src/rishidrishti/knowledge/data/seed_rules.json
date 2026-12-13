@@ -1,0 +1,166 @@
+{
+  "sources": [
+    {
+      "id": "secondary_unspecified",
+      "title": "Modern secondary Jyotisha literature (unspecified)",
+      "literature_type": "secondary",
+      "attributed_author": null,
+      "attribution_note": "Placeholder. These rules are widely repeated in modern Jyotisha texts, but this project has NOT traced them to a specific classical text, edition, chapter or verse.",
+      "edition": null,
+      "legal_status": "unknown",
+      "verification": "unverified",
+      "description": "Stand-in so that every rule carries an explicit, honest 'not yet sourced' citation."
+    },
+    {
+      "id": "bphs_ocr_unverified_edition",
+      "title": "Brihat Parashara Hora Shastra, English translation as read from an OCR scan (translator and edition not identified)",
+      "literature_type": "horoscopic",
+      "attributed_author": "Parashara (traditional attribution)",
+      "attribution_note": "Authorship and date of BPHS are uncertain and the text exists in several recensions. Locators cite chapter and verse numbers AS PRINTED IN THE OCR TEXT the project downloaded (data/source_texts/BrhatParasaraHoraSastra); they have NOT been checked against a printed edition, and numbering differs between editions.",
+      "edition": null,
+      "legal_status": "unknown",
+      "verification": "unverified",
+      "description": "Used only for locators. No text of the book is stored in this project's rules."
+    }
+  ],
+  "rules": [
+    {
+      "id": "yoga.gaja_kesari_bphs.v1",
+      "version": 1,
+      "name": "Gaja Kesari yoga (BPHS definition, unverified)",
+      "domain": "general",
+      "school": "parashari",
+      "preconditions": {"op": "all", "conditions": [
+        {"op": "any", "conditions": [
+          {"op": "planet_in_house", "planet": "jupiter", "houses": [1, 4, 7, 10], "relative_to": "lagna"},
+          {"op": "planet_in_house", "planet": "jupiter", "houses": [1, 4, 7, 10], "relative_to": "moon"}
+        ]},
+        {"op": "benefic_influence", "planet": "jupiter"},
+        {"op": "not", "condition": {"op": "planet_dignity", "planet": "jupiter",
+                                    "dignities": ["debilitated", "in_enemy_sign", "in_great_enemy_sign"]}},
+        {"op": "not", "condition": {"op": "combust", "planet": "jupiter", "value": true}}
+      ]},
+      "interpretation": "Within this interpretive framework, a strong Jupiter in a kendra from the lagna or the Moon, joined or aspected by a benefic, is traditionally associated with distinction, wealth and good standing with authority.",
+      "valence": "traditionally_favourable",
+      "exceptions": [],
+      "contradicts": ["yoga.kemadruma_bphs.v1"],
+      "citations": [{"source_id": "bphs_ocr_unverified_edition", "locator": "ch. 36, v. 3-4 (OCR numbering)", "attribution_confidence": "low"}],
+      "evidence_status": "untested",
+      "confidence": "not_assessed",
+      "notes": "Re-encoded from the OCR reading of BPHS: kendra from lagna OR Moon; joined/aspected by a benefic; and NOT debilitated, combust or in an inimical sign (these are conditions of the yoga, not weakening exceptions). Project conventions where the text is silent: 'joined' = same sign; 'inimical sign' = enemy or great-enemy sign by the dignity table in use (without compound relations, natural relations only); aspects are full Parashari drishti; benefic classification per evaluator._benefic_set (Moon's benefic status depends on phase and aspects; Mercury malefic if with a malefic). The locator is from an OCR and unchecked. Conflict with Kemadruma is a project-declared tension, not a claim made by the text."
+    },
+    {
+      "id": "yoga.kemadruma_bphs.v1",
+      "version": 1,
+      "name": "Kemadruma yoga (BPHS definition, unverified)",
+      "domain": "general",
+      "school": "parashari",
+      "preconditions": {"op": "all", "conditions": [
+        {"op": "no_planets_in_houses", "relative_to": "moon", "houses": [1, 2, 12], "exclude": ["sun"]},
+        {"op": "no_planets_in_houses", "relative_to": "lagna", "houses": [1, 4, 7, 10], "exclude": ["sun", "moon"]}
+      ]},
+      "interpretation": "Within this interpretive framework, a Moon with no graha (other than the Sun) in its own sign or the 2nd or 12th from it, and none in a kendra from the lagna, is traditionally associated with social disapproval and material hardship.",
+      "valence": "traditionally_unfavourable",
+      "exceptions": [],
+      "contradicts": ["yoga.gaja_kesari_bphs.v1"],
+      "citations": [{"source_id": "bphs_ocr_unverified_edition", "locator": "ch. 37, v. 11-13 (OCR numbering)", "attribution_confidence": "low"}],
+      "evidence_status": "untested",
+      "confidence": "not_assessed",
+      "notes": "The OCR spells the name 'Kema Drum Yog'. Re-encoded from the OCR reading of BPHS: excluding the Sun, no graha with the Moon, or in the 2nd and/or 12th from it, or in a kendra from the lagna. The kendra occupancy is part of the DEFINITION here, not a cancellation. Project conventions where the text is silent: only the Sun is excluded, so Rahu and Ketu count as occupants (the text names no other exclusion); the Moon itself is not counted as a kendra occupant. The OCR reads 'and/or'; the project requires both houses empty. The text lists no cancellations; popular cancellation lists (see yoga.kemadruma.v1) are not in this rule."
+    },
+    {
+      "id": "yoga.gaja_kesari.v1",
+      "version": 1,
+      "name": "Gaja Kesari yoga (popular definition, NOT the BPHS definition)",
+      "domain": "general",
+      "school": "parashari",
+      "preconditions": {"op": "planet_in_house", "planet": "jupiter", "houses": [1, 4, 7, 10], "relative_to": "moon"},
+      "interpretation": "Within this interpretive framework, Jupiter in a kendra (1st, 4th, 7th or 10th house) from the Moon is traditionally associated with reputation, prudence and support from others.",
+      "valence": "traditionally_favourable",
+      "exceptions": [
+        {
+          "description": "Many authors reduce the yoga if Jupiter is debilitated or combust.",
+          "condition": {"op": "any", "conditions": [
+            {"op": "planet_dignity", "planet": "jupiter", "dignities": ["debilitated"]},
+            {"op": "combust", "planet": "jupiter", "value": true}
+          ]},
+          "effect": "traditionally weakened"
+        }
+      ],
+      "contradicts": ["yoga.kemadruma.v1"],
+      "citations": [{"source_id": "secondary_unspecified", "attribution_confidence": "none"}],
+      "evidence_status": "untested",
+      "confidence": "not_assessed",
+      "notes": "Kept as the widely repeated short form. It is LOOSER than the BPHS text as read from the project's OCR (see yoga.gaja_kesari_bphs.v1): it ignores benefic influence and treats debility/combustion as weakening, and omits the lagna-kendra option and the inimical-sign condition. Conflict with Kemadruma is a project-declared tension for the auditor, not a claim made by a text."
+    },
+    {
+      "id": "yoga.kemadruma.v1",
+      "version": 1,
+      "name": "Kemadruma yoga (popular definition, NOT the BPHS definition)",
+      "domain": "general",
+      "school": "parashari",
+      "preconditions": {"op": "no_planets_in_houses", "relative_to": "moon", "houses": [2, 12], "exclude": ["sun", "rahu", "ketu"]},
+      "interpretation": "Within this interpretive framework, a Moon with no planets (other than the Sun and the nodes) in the 2nd or 12th house from it is traditionally associated with isolation or instability, unless cancelled.",
+      "valence": "traditionally_unfavourable",
+      "exceptions": [
+        {
+          "description": "Cancellation is commonly said to occur when a planet other than the Sun and nodes occupies a kendra from the lagna.",
+          "condition": {"op": "any", "conditions": [
+            {"op": "planet_in_house", "planet": "mars", "houses": [1, 4, 7, 10]},
+            {"op": "planet_in_house", "planet": "mercury", "houses": [1, 4, 7, 10]},
+            {"op": "planet_in_house", "planet": "jupiter", "houses": [1, 4, 7, 10]},
+            {"op": "planet_in_house", "planet": "venus", "houses": [1, 4, 7, 10]},
+            {"op": "planet_in_house", "planet": "saturn", "houses": [1, 4, 7, 10]}
+          ]},
+          "effect": "traditionally cancelled"
+        }
+      ],
+      "contradicts": ["yoga.gaja_kesari.v1"],
+      "citations": [{"source_id": "secondary_unspecified", "attribution_confidence": "none"}],
+      "evidence_status": "untested",
+      "confidence": "not_assessed",
+      "notes": "Differs from the BPHS text as read from the project's OCR (see yoga.kemadruma_bphs.v1): it does not require the Moon's own sign to be free of grahas, excludes the nodes as well as the Sun, and treats a kendra occupant as a cancellation rather than part of the definition. Cancellation conditions differ widely between authors; this encodes only one common variant."
+    },
+    {
+      "id": "yoga.hamsa.v1",
+      "version": 1,
+      "name": "Hamsa (Pancha Mahapurusha) yoga",
+      "domain": "general",
+      "school": "parashari",
+      "preconditions": {"op": "all", "conditions": [
+        {"op": "planet_dignity", "planet": "jupiter", "dignities": ["own_sign", "exalted", "moolatrikona"]},
+        {"op": "planet_in_house", "planet": "jupiter", "houses": [1, 4, 7, 10], "relative_to": "lagna"}
+      ]},
+      "interpretation": "Within this interpretive framework, Jupiter in its own or exalted sign and in a kendra from the lagna is traditionally associated with respected standing and ethical inclination.",
+      "valence": "traditionally_favourable",
+      "exceptions": [],
+      "contradicts": [],
+      "citations": [{"source_id": "bphs_ocr_unverified_edition", "locator": "ch. 75, v. 1-2 (OCR numbering)", "attribution_confidence": "low"}],
+      "evidence_status": "untested",
+      "confidence": "not_assessed",
+      "notes": "The DEFINITION matches the OCR reading of BPHS (Jupiter in own or exaltation sign and in a kendra from the lagna). The interpretation wording is the project's own paraphrase, NOT BPHS: the text's effects describe physical features, temperament and lifespan. Moolatrikona for Jupiter lies in Dhanu (its own sign) and is included here as own-sign; some authors restrict to own/exalted only."
+    },
+    {
+      "id": "yoga.budha_aditya.v1",
+      "version": 1,
+      "name": "Budha-Aditya (Sun-Mercury conjunction)",
+      "domain": "education",
+      "school": "general",
+      "preconditions": {"op": "conjunction", "planets": ["sun", "mercury"]},
+      "interpretation": "Within this interpretive framework, the Sun and Mercury in the same sign is traditionally associated with analytical ability and communication skill.",
+      "valence": "traditionally_favourable",
+      "exceptions": [
+        {
+          "description": "Mercury combust (very close to the Sun) is often said to diminish the effect; Mercury is frequently within combustion orb in such a conjunction.",
+          "condition": {"op": "combust", "planet": "mercury", "value": true},
+          "effect": "traditionally weakened"
+        }
+      ],
+      "contradicts": [],
+      "citations": [{"source_id": "secondary_unspecified", "attribution_confidence": "none"}],
+      "evidence_status": "untested",
+      "confidence": "not_assessed",
+      "notes": "No passage for this yoga was found in the project's BPHS OCR by name searches (weak evidence of absence: OCR spelling is noisy), so it stays unsourced. Mercury is never more than ~28 degrees from the Sun, so a same-sign conjunction is common (roughly one chart in three or four). A rule this common has low discriminating power - an important caveat for validation."
+    }
+  ]
+}

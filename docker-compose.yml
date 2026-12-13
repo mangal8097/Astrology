@@ -1,0 +1,23 @@
+# STATUS: written, NOT executed here (no Docker daemon on the dev machine).
+# Secrets come from the shell environment / an untracked .env file - never commit them.
+services:
+  api:
+    build: .
+    environment:
+      RISHIDRISHTI_API_KEY: ${RISHIDRISHTI_API_KEY:?set an API key of 16+ characters}
+      RISHIDRISHTI_DATA_KEY: ${RISHIDRISHTI_DATA_KEY:?set a Fernet key}
+      RISHIDRISHTI_DB: /app/var/rishidrishti.db
+      RISHIDRISHTI_HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:8000:8000"   # loopback only; put a TLS-terminating proxy in front for anything else
+    volumes:
+      - rishidrishti-data:/app/var
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+volumes:
+  rishidrishti-data:

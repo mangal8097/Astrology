@@ -1,0 +1,384 @@
+{
+  "input": {
+    "utc": "2000-01-01T12:00:00Z",
+    "lat": 28.6139,
+    "lon": 77.209,
+    "ayanamsha": "lahiri",
+    "nodes": "mean",
+    "houses": "whole_sign"
+  },
+  "expected_checkable_values": {
+    "sun_sidereal_deg": 256.5157,
+    "moon_nakshatra": "Swati",
+    "ayanamsha_deg": 23.853222,
+    "note": "Tropical longitudes match NASA/JPL Horizons to <0.5 arcsec (tests/test_ephemeris_vs_horizons.py)."
+  },
+  "chart": {
+    "config": {
+      "ayanamsha": "lahiri",
+      "node_type": "mean",
+      "house_system": "whole_sign",
+      "dasha_year_days": 365.25,
+      "combustion_orbs": {
+        "moon": [
+          12.0,
+          12.0
+        ],
+        "mars": [
+          17.0,
+          17.0
+        ],
+        "mercury": [
+          14.0,
+          12.0
+        ],
+        "jupiter": [
+          11.0,
+          11.0
+        ],
+        "venus": [
+          10.0,
+          8.0
+        ],
+        "saturn": [
+          15.0,
+          15.0
+        ]
+      },
+      "node_drishti": "none",
+      "vargas": [
+        "D1",
+        "D9",
+        "D10"
+      ],
+      "school": "parashari"
+    },
+    "provenance": {
+      "time": {
+        "local_iso": "2000-01-01T12:00:00",
+        "tz_name": null,
+        "utc_offset_hours": 0.0,
+        "utc_iso": "2000-01-01T12:00:00+00:00",
+        "jd_ut": 2451545.0000041095,
+        "jd_tt": 2451545.0007428704,
+        "delta_t_seconds": 63.8289604,
+        "warnings": []
+      },
+      "ephemeris": {
+        "name": "JPL DE440s (via Skyfield)",
+        "version_note": "DE440 (Park et al. 2021), short-span 1849-2150 kernel",
+        "kernel_file": "de440s.bsp",
+        "kernel_sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+        "coverage": "1849-12-26 to 2150-01-22 (TDB)",
+        "licence": "NASA/JPL ephemerides are public domain; Skyfield is MIT."
+      },
+      "frame": "apparent geocentric ecliptic of date; sidereal = tropical - true ayanamsha",
+      "ayanamsha": "lahiri",
+      "ayanamsha_value_deg": 23.853222356512795,
+      "method": "Skyfield/DE440s; nodes=mean; houses=whole_sign",
+      "precision_note": "positions ~0.1 arcsec vs Horizons; ascendant limited by birth-time accuracy (1 min of time ~ 0.25 deg of ascendant motion at minimum)",
+      "limitations": [
+        "Only whole-sign houses implemented",
+        "Only Lahiri ayanamsha implemented"
+      ]
+    },
+    "lagna_sidereal": 76.33939856120185,
+    "lagna_rashi": 2,
+    "midheaven_sidereal": 333.6048492871761,
+    "planets": {
+      "sun": {
+        "position": {
+          "name": "sun",
+          "tropical_lon": 280.36892259148124,
+          "sidereal_lon": 256.51570023496845,
+          "lat": 0.0002274022975167088,
+          "declination": -23.032430161548334,
+          "lon_speed_deg_per_day": 1.019433714213278,
+          "retrograde": false,
+          "distance_au": 0.9833276265269547,
+          "rashi_index": 8,
+          "degree_in_rashi": 16.51570023496845,
+          "nakshatra_index": 19,
+          "nakshatra_pada": 1,
+          "label": "astronomical_fact"
+        },
+        "house": 7,
+        "dignity": "in_friend_sign",
+        "combust": false,
+        "varga_rashis": {
+          "D1": 8,
+          "D9": 4,
+          "D10": 1
+        }
+      },
+      "moon": {
+        "position": {
+          "name": "moon",
+          "tropical_lon": 223.32380034376607,
+          "sidereal_lon": 199.47057798725328,
+          "lat": 5.17073971079851,
+          "declination": -10.900653737214762,
+          "lon_speed_deg_per_day": 12.021349548115836,
+          "retrograde": false,
+          "distance_au": 0.0026899892542878202,
+          "rashi_index": 6,
+          "degree_in_rashi": 19.47057798725328,
+          "nakshatra_index": 14,
+          "nakshatra_pada": 4,
+          "label": "astronomical_fact"
+        },
+        "house": 5,
+        "dignity": "in_neutral_sign",
+        "combust": false,
+        "varga_rashis": {
+          "D1": 6,
+          "D9": 11,
+          "D10": 0
+        }
+      },
+      "mercury": {
+        "position": {
+          "name": "mercury",
+          "tropical_lon": 271.8892831920077,
+          "sidereal_lon": 248.03606083549494,
+          "lat": -0.9948289914425359,
+          "declination": -24.418901740787874,
+          "lon_speed_deg_per_day": 1.5562555805718148,
+          "retrograde": false,
+          "distance_au": 1.4154694690509733,
+          "rashi_index": 8,
+          "degree_in_rashi": 8.036060835494936,
+          "nakshatra_index": 18,
+          "nakshatra_pada": 3,
+          "label": "astronomical_fact"
+        },
+        "house": 7,
+        "dignity": "in_neutral_sign",
+        "combust": true,
+        "varga_rashis": {
+          "D1": 8,
+          "D9": 2,
+          "D10": 10
+        }
+      },
+      "venus": {
+        "position": {
+          "name": "venus",
+          "tropical_lon": 241.5657931062627,
+          "sidereal_lon": 217.71257074974991,
+          "lat": 2.066348984401584,
+          "declination": -18.448919195995828,
+          "lon_speed_deg_per_day": 1.2090423389875582,
+          "retrograde": false,
+          "distance_au": 1.1375792424535325,
+          "rashi_index": 7,
+          "degree_in_rashi": 7.712570749749915,
+          "nakshatra_index": 16,
+          "nakshatra_pada": 2,
+          "label": "astronomical_fact"
+        },
+        "house": 6,
+        "dignity": "in_neutral_sign",
+        "combust": false,
+        "varga_rashis": {
+          "D1": 7,
+          "D9": 5,
+          "D10": 5
+        }
+      },
+      "mars": {
+        "position": {
+          "name": "mars",
+          "tropical_lon": 327.9633055735627,
+          "sidereal_lon": 304.1100832170499,
+          "lat": -1.0677853190944449,
+          "declination": -13.182481282994175,
+          "lon_speed_deg_per_day": 0.7756737005450987,
+          "retrograde": false,
+          "distance_au": 1.8496878627036533,
+          "rashi_index": 10,
+          "degree_in_rashi": 4.110083217049919,
+          "nakshatra_index": 22,
+          "nakshatra_pada": 4,
+          "label": "astronomical_fact"
+        },
+        "house": 9,
+        "dignity": "in_neutral_sign",
+        "combust": false,
+        "varga_rashis": {
+          "D1": 10,
+          "D9": 7,
+          "D10": 11
+        }
+      },
+      "jupiter": {
+        "position": {
+          "name": "jupiter",
+          "tropical_lon": 25.253087205039954,
+          "sidereal_lon": 1.3998648485271588,
+          "lat": -1.2621878717509178,
+          "declination": 8.59426385515472,
+          "lon_speed_deg_per_day": 0.04076133894557188,
+          "retrograde": false,
+          "distance_au": 4.621175133324442,
+          "rashi_index": 0,
+          "degree_in_rashi": 1.3998648485271588,
+          "nakshatra_index": 0,
+          "nakshatra_pada": 1,
+          "label": "astronomical_fact"
+        },
+        "house": 11,
+        "dignity": "in_friend_sign",
+        "combust": false,
+        "varga_rashis": {
+          "D1": 0,
+          "D9": 0,
+          "D10": 0
+        }
+      },
+      "saturn": {
+        "position": {
+          "name": "saturn",
+          "tropical_lon": 40.39566307961538,
+          "sidereal_lon": 16.542440723102587,
+          "lat": -2.444854642040869,
+          "declination": 12.614764364764472,
+          "lon_speed_deg_per_day": -0.01994489768890162,
+          "retrograde": true,
+          "distance_au": 8.652796374487105,
+          "rashi_index": 0,
+          "degree_in_rashi": 16.542440723102587,
+          "nakshatra_index": 1,
+          "nakshatra_pada": 1,
+          "label": "astronomical_fact"
+        },
+        "house": 11,
+        "dignity": "debilitated",
+        "combust": false,
+        "varga_rashis": {
+          "D1": 0,
+          "D9": 4,
+          "D10": 5
+        }
+      },
+      "rahu": {
+        "position": {
+          "name": "rahu",
+          "tropical_lon": 125.04063856475453,
+          "sidereal_lon": 101.18741620824173,
+          "lat": 0.0,
+          "declination": null,
+          "lon_speed_deg_per_day": -0.05295376541823771,
+          "retrograde": true,
+          "distance_au": null,
+          "rashi_index": 3,
+          "degree_in_rashi": 11.187416208241729,
+          "nakshatra_index": 7,
+          "nakshatra_pada": 3,
+          "label": "astronomical_fact"
+        },
+        "house": 2,
+        "dignity": "not_assigned",
+        "combust": false,
+        "varga_rashis": {
+          "D1": 3,
+          "D9": 6,
+          "D10": 2
+        }
+      },
+      "ketu": {
+        "position": {
+          "name": "ketu",
+          "tropical_lon": 305.04063856475454,
+          "sidereal_lon": 281.18741620824176,
+          "lat": 0.0,
+          "declination": null,
+          "lon_speed_deg_per_day": -0.05295376541823771,
+          "retrograde": true,
+          "distance_au": null,
+          "rashi_index": 9,
+          "degree_in_rashi": 11.187416208241757,
+          "nakshatra_index": 21,
+          "nakshatra_pada": 1,
+          "label": "astronomical_fact"
+        },
+        "house": 8,
+        "dignity": "not_assigned",
+        "combust": false,
+        "varga_rashis": {
+          "D1": 9,
+          "D9": 0,
+          "D10": 8
+        }
+      }
+    },
+    "varga_lagna": {
+      "D1": 2,
+      "D9": 10,
+      "D10": 7
+    },
+    "graha_aspects": {
+      "sun": [],
+      "moon": [
+        "jupiter",
+        "saturn"
+      ],
+      "mercury": [],
+      "venus": [],
+      "mars": [],
+      "jupiter": [
+        "mercury",
+        "moon",
+        "sun"
+      ],
+      "saturn": [
+        "ketu",
+        "moon"
+      ],
+      "rahu": [],
+      "ketu": []
+    },
+    "rashi_aspects": {
+      "sun": [],
+      "moon": [
+        "mars"
+      ],
+      "mercury": [],
+      "venus": [
+        "jupiter",
+        "ketu",
+        "rahu",
+        "saturn"
+      ],
+      "mars": [
+        "jupiter",
+        "moon",
+        "rahu",
+        "saturn"
+      ],
+      "jupiter": [
+        "mars",
+        "venus"
+      ],
+      "saturn": [
+        "mars",
+        "venus"
+      ],
+      "rahu": [
+        "mars",
+        "venus"
+      ],
+      "ketu": [
+        "venus"
+      ]
+    },
+    "panchanga": {
+      "tithi": "Krishna Ekadashi",
+      "nakshatra": "Swati",
+      "pada": 4,
+      "yoga": "Dhriti",
+      "karana": "Bava"
+    },
+    "warnings": []
+  }
+}

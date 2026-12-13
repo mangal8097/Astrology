@@ -1,0 +1,106 @@
+{
+  "synthetic_person": true,
+  "historical": {
+    "analyses": [
+      {
+        "kind": "retrospective_interpretation",
+        "event_id": "s1",
+        "category": "employment_change",
+        "event_date_used": "2013-07-01",
+        "indicator_set_version": "1.0",
+        "readings": [
+          {
+            "key": "md_lord_relevant",
+            "description": "Mahadasha lord (saturn) rules a relevant house [6, 10, 11] or is a natural significator ['saturn', 'sun']",
+            "value": true,
+            "base_rate": 1.0
+          },
+          {
+            "key": "ad_lord_relevant",
+            "description": "Antardasha lord (mercury) rules a relevant house or is a natural significator",
+            "value": true,
+            "base_rate": 0.5225225225225225
+          },
+          {
+            "key": "jupiter_transits_relevant_house",
+            "description": "Transit Jupiter in house 11 from lagna (relevant: [6, 10, 11])",
+            "value": true,
+            "base_rate": 0.2927927927927928
+          },
+          {
+            "key": "saturn_transits_relevant_house",
+            "description": "Transit Saturn in house 3 from lagna (relevant: [6, 10, 11])",
+            "value": false,
+            "base_rate": 0.14864864864864866
+          }
+        ],
+        "score": 3,
+        "max_score": 4,
+        "control_n": 222,
+        "control_scores_mean": 1.9639639639639639,
+        "percentile_vs_control": 0.8378378378378378,
+        "share_control_at_or_above": 0.16216216216216217,
+        "caveats": [
+          "Indicator set v1.0 is a fixed convention (UNVERIFIED_CONVENTION), fixed before this event was examined.",
+          "Interpretation produced after the event date: retrospective, not a forecast.",
+          "House/significator mappings are not verified against a specific classical text.",
+          "Indicator 'md_lord_relevant' is true on 100% of control dates: it cannot discriminate this event from ordinary dates.",
+          "Control dates are strongly autocorrelated (they span only 1 mahadasha period(s)); the effective control sample is far smaller than its nominal size."
+        ]
+      },
+      {
+        "kind": "retrospective_interpretation",
+        "event_id": "s2",
+        "category": "travel",
+        "event_date_used": "2016-03-10",
+        "indicator_set_version": "1.0",
+        "readings": [
+          {
+            "key": "md_lord_relevant",
+            "description": "Mahadasha lord (saturn) rules a relevant house [3, 9, 12] or is a natural significator ['rahu', 'moon']",
+            "value": false,
+            "base_rate": 0.0
+          },
+          {
+            "key": "ad_lord_relevant",
+            "description": "Antardasha lord (venus) rules a relevant house or is a natural significator",
+            "value": true,
+            "base_rate": 0.4594594594594595
+          },
+          {
+            "key": "jupiter_transits_relevant_house",
+            "description": "Transit Jupiter in house 1 from lagna (relevant: [3, 9, 12])",
+            "value": false,
+            "base_rate": 0.25675675675675674
+          },
+          {
+            "key": "saturn_transits_relevant_house",
+            "description": "Transit Saturn in house 4 from lagna (relevant: [3, 9, 12])",
+            "value": false,
+            "base_rate": 0.14864864864864866
+          }
+        ],
+        "score": 1,
+        "max_score": 4,
+        "control_n": 222,
+        "control_scores_mean": 0.8648648648648649,
+        "percentile_vs_control": 0.2972972972972973,
+        "share_control_at_or_above": 0.7027027027027027,
+        "caveats": [
+          "Indicator set v1.0 is a fixed convention (UNVERIFIED_CONVENTION), fixed before this event was examined.",
+          "Interpretation produced after the event date: retrospective, not a forecast.",
+          "House/significator mappings are not verified against a specific classical text.",
+          "Indicator 'md_lord_relevant' is true on 0% of control dates: it cannot discriminate this event from ordinary dates.",
+          "Control dates are strongly autocorrelated (they span only 1 mahadasha period(s)); the effective control sample is far smaller than its nominal size."
+        ]
+      }
+    ],
+    "label": "ai_generated_hypothesis",
+    "note": "Retrospective interpretations written after the events; not forecasts."
+  },
+  "audit": {
+    "findings": [],
+    "blocking": false
+  },
+  "narrative": "Summary (template, no language model): lagna_rashi: 4; lagna_sidereal_deg: 145.7003; rules_fired: 0"
+}

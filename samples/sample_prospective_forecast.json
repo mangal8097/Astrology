@@ -1,0 +1,61 @@
+{
+  "synthetic_person": true,
+  "forecast": {
+    "kind": "prospective_forecast",
+    "category": "travel",
+    "period_label": "6m",
+    "made_on": "2026-12-13",
+    "window": {
+      "start": "2026-12-14",
+      "end": "2027-06-13",
+      "n_samples": 13,
+      "mean_score": 0.7692307692307693,
+      "max_score": 4,
+      "peak_score": 1,
+      "baseline_mean_score": 0.8672566371681416,
+      "baseline_top_quintile_score": 1,
+      "supporting": [
+        "Transit Jupiter in house 12 from lagna (relevant: [3, 9, 12]) (on 2027-01-25)"
+      ],
+      "opposing": [
+        "Mahadasha lord (saturn) rules a relevant house [3, 9, 12] or is a natural significator ['rahu', 'moon'] - not active at the window's strongest point",
+        "Antardasha lord (jupiter) rules a relevant house or is a natural significator - not active at the window's strongest point",
+        "Transit Saturn in house 8 from lagna (relevant: [3, 9, 12]) - not active at the window's strongest point"
+      ]
+    },
+    "confidence": "low",
+    "narrative": "Within this interpretive framework, the period 2026-12-14 to 2027-06-13 shows fewer (or equally many) of the fixed indicators traditionally linked with travel than this chart's own ordinary-day average (0.77 in this window vs 0.87 on ordinary days, out of 4). This is a traditional association, not a prediction that any such development will occur.",
+    "alternative_outcomes": [
+      "No travel development occurs in the window (the most common outcome in any window).",
+      "A development in the category 'travel' occurs for reasons unrelated to these indicators.",
+      "A development occurs but is only partly captured by the stated criteria."
+    ],
+    "assumptions": [
+      "Birth data are accurate (birth-time uncertainty not propagated here; run the sweep).",
+      "Indicator set v1.0, convention UNVERIFIED_CONVENTION; Lahiri ayanamsha; whole-sign houses; Vimshottari year = chart config."
+    ],
+    "limitations": [
+      "No evidence in this project that these indicators predict events; evidence_status is untested.",
+      "Confidence is a qualitative label comparing this window to the person's own baseline, NOT a calibrated probability.",
+      "Dasha and transit indicators are strongly autocorrelated over weeks to years.",
+      "Do not use this for medical, legal, or financial decisions."
+    ],
+    "observable_criteria": "An outside observer can check, using dated records (documents, messages, calendar entries), whether any travel event occurred between 2026-12-14 and 2027-06-13. Nothing more specific than occurrence within the window is being claimed.",
+    "follow_up_date": "2027-06-27",
+    "indicator_set_version": "1.0",
+    "label": "traditional_astrological_interpretation"
+  },
+  "validation": {
+    "reproducible": true,
+    "blocking": false,
+    "findings": [
+      {
+        "severity": "info",
+        "code": "UNTESTED_INDICATORS",
+        "message": "indicator set has no out-of-sample validation; treat as a description of traditional associations only"
+      }
+    ],
+    "empirical_status": "no out-of-sample evidence for the indicator set",
+    "label": "empirical_finding"
+  }
+}

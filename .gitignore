@@ -1,0 +1,38 @@
+# --- Large / third-party data: fetch with scripts, never commit ---
+data/ephemeris/
+# OCR of scanned books from archive.org: licence status unverified, do not redistribute (see data/source_texts/README.txt)
+data/source_texts/
+# Swiss Ephemeris C sources used only for reading: AGPL/commercial, must not be redistributed here
+data/ref_downloads/
+data/logs/
+
+# --- Secrets and local state (the store key and API keys must never be committed) ---
+.env
+.env.*
+*.key
+*.pem
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+# Questionnaire study files: the sealed arm assignment and its reveal key (see docs/QUESTIONNAIRE_PROTOCOL.md).
+# The reveal key must live elsewhere; real responses are personal data (docs/SECURITY_AND_PRIVACY.md).
+key.sealed
+reveal.key.txt
+responses.json
+
+# --- Python / tooling ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+node_modules/
