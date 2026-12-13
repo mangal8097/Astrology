@@ -23,7 +23,11 @@ def main() -> int:
     from .app import create_app
     from .store import Store
 
-    app = create_app(api_key, Store(os.environ.get("RISHIDRISHTI_DB", "var/rishidrishti.db"), key=data_key))
+    try:
+        app = create_app(api_key, Store(os.environ.get("RISHIDRISHTI_DB", "var/rishidrishti.db"), key=data_key))
+    except (RuntimeError, ValueError) as e:  # bad key length / malformed Fernet key: a clear message, not a traceback
+        print(f"refusing to start: {e}", file=sys.stderr)
+        return 2
     uvicorn.run(app, host=os.environ.get("RISHIDRISHTI_HOST", "127.0.0.1"),
                 port=int(os.environ.get("RISHIDRISHTI_PORT", "8000")))
     return 0

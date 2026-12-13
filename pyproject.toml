@@ -24,6 +24,12 @@ api = ["fastapi>=0.110", "uvicorn>=0.29", "cryptography>=42", "httpx>=0.27"]
 [tool.setuptools.packages.find]
 where = ["src"]
 
+# Runtime data files must ship inside the installed package (an installed service otherwise crashes
+# at startup: seed rules, SQL migrations and the UI page are read from disk).
+[tool.setuptools.package-data]
+"rishidrishti.knowledge" = ["data/*.json"]
+"rishidrishti.api" = ["migrations/*.sql", "ui/*.html"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]

@@ -1,0 +1,19 @@
+# Keep the build context small and keep local data/secrets out of it (the Dockerfile COPYs only
+# what it needs; this stops the rest being sent to the daemon at all).
+.git
+.github
+data/
+samples/
+docs/
+scripts/
+**/__pycache__
+.pytest_cache
+.ruff_cache
+node_modules
+*.db
+*.sqlite*
+.env
+.env.*
+key.sealed
+reveal.key.txt
+responses.json

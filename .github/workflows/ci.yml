@@ -38,3 +38,39 @@ jobs:
 
       - name: Test
         run: python -m pytest -q
+
+  docker:
+    # Guards against "tests pass from source but the installed package is broken": the `test` target
+    # deletes the source tree and runs the suite against the pip-installed package, and the runtime
+    # image is started and probed.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build test image (installs the package, verifies the ephemeris checksum)
+        run: docker build --target test -t rishidrishti:test .
+
+      - name: Run the suite against the installed package
+        run: docker run --rm rishidrishti:test
+
+      - name: Build runtime image
+        run: docker build -t rishidrishti:latest .
+
+      - name: Start the service and probe it
+        run: |
+          KEY=$(python3 -c "import secrets; print(secrets.token_urlsafe(24))")
+          DATA=$(docker run --rm rishidrishti:test python -c "from rishidrishti.api.store import generate_key; print(generate_key())")
+          docker run -d --name rd -p 127.0.0.1:8000:8000 -e RISHIDRISHTI_API_KEY="$KEY" -e RISHIDRISHTI_DATA_KEY="$DATA" \
+            -e RISHIDRISHTI_HOST=0.0.0.0 -e RISHIDRISHTI_DB=/app/var/rishidrishti.db -v rd_data:/app/var \
+            --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges:true rishidrishti:latest
+          for i in $(seq 1 40); do curl -sf http://127.0.0.1:8000/health && break; sleep 1; done
+          curl -sf http://127.0.0.1:8000/health
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8000/v1/chart)" = 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/)" = 200
+          curl -sf -H "X-API-Key: $KEY" -H 'Content-Type: application/json' \
+            -d '{"local_datetime":"1990-06-15T12:00:00","latitude":28.6139,"longitude":77.2090,"tz_name":"Asia/Kolkata"}' \
+            http://127.0.0.1:8000/v1/chart | python3 -c "import sys,json; d=json.load(sys.stdin); assert d['lagna_rashi']==4, d['lagna_rashi']"
+
+      - name: Service logs on failure
+        if: failure()
+        run: docker logs rd

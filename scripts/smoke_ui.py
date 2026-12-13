@@ -20,7 +20,7 @@ r = c.post("/v1/chart", headers={"X-API-Key": KEY}, json={
     "local_datetime": "1990-06-15T12:00:00", "latitude": 28.6139, "longitude": 77.2090, "tz_name": "Asia/Kolkata"})
 with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
     json.dump(r.json(), f)
-res = subprocess.run(["node", str(root / "scripts" / "check_ui.mjs"), str(root / "ui" / "index.html"), f.name],
+res = subprocess.run(["node", str(root / "scripts" / "check_ui.mjs"), str(root / "src" / "rishidrishti" / "api" / "ui" / "index.html"), f.name],
                      capture_output=True, text=True, check=False)  # exit code is propagated below
 print(res.stdout.strip() or res.stderr.strip())
 sys.exit(res.returncode)

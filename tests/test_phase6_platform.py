@@ -104,8 +104,8 @@ def test_db_prediction_log_is_append_only(store):
 
 
 def test_postgres_migration_mirrors_sqlite_tables():
-    from pathlib import Path
-    d = Path(__file__).resolve().parents[1] / "migrations"
+    from rishidrishti.api.store import MIGRATIONS_DIR
+    d = MIGRATIONS_DIR  # the same location the running service reads (works installed or from source)
     lite = (d / "0001_initial.sqlite.sql").read_text()
     pg = (d / "0001_initial.postgres.sql").read_text()
     for table in ("profiles", "events", "audit_log", "prediction_log", "schema_migrations"):

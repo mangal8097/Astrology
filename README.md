@@ -28,7 +28,7 @@ Keep the data key: losing it makes stored profiles unreadable.
 | B Historical analysis | `POST /v1/analyze` with `events` |
 | C Future forecast | `POST /v1/analyze` with `forecast_category` + `forecast_period` |
 | D Scripture verification | `GET /v1/scripture/search?q=...` (returns only registry records; none are verified yet) |
-| E Research lab | `rishidrishti.validation.lab.run_lab` (library; no HTTP endpoint yet) |
+| E Research lab | `POST /v1/lab/run`: retrospective permutation test of the fixed indicator set on data you supply (max 20 persons, 300 controls, 5000 permutations, 4000 scored dates; stateless, stores nothing). The **prospective** half (pre-registered forecasts and scoring) is library-only: `forecast.engine` + `validation.scoring`, no endpoint. |
 | F Comparative traditions | **Planned**, not implemented (only Lahiri / Parashari-style rules exist) |
 | G Explain every calculation | `provenance` block of every response; raw JSON in the UI |
 
@@ -44,8 +44,8 @@ src/rishidrishti/
   validation/  statistics, validation lab, outcome scoring, contradiction auditor
   agents/      nine-role orchestration, LLM abstraction (template / Ollama / OpenAI-compatible)
   api/         FastAPI app, SQLite store (encrypted, consent, retention), entry point
-migrations/    SQLite (tested) and PostgreSQL (NOT executed) schemas
-ui/            single-page chart viewer
+src/rishidrishti/api/migrations/  SQLite (tested) and PostgreSQL (NOT executed) schemas
+src/rishidrishti/api/ui/  single-page chart viewer (served at /)
 docs/          architecture, limitations, policies, security
 samples/       generated outputs (synthetic people only)
 ```
@@ -53,6 +53,7 @@ samples/       generated outputs (synthetic people only)
 ## Known gaps (read `docs/known_limitations.md` and `docs/ROADMAP.md`)
 - **No scripture text is bundled and no rule has a verified citation.**
 - Only the Lahiri ayanamsha, whole-sign houses, and 8 divisional charts are implemented.
-- No dense-vector retrieval, no job queue, no PostgreSQL runtime, no Docker run, no CI service config.
-- Docker and PostgreSQL files are untested drafts. The UI was tested against a DOM stub, not a browser.
+- No dense-vector retrieval, no job queue, no PostgreSQL runtime.
+- **Docker**: the image builds, its tests pass, and the service was run hardened (read-only filesystem, no capabilities, non-root), checked for auth and for encrypted data surviving a restart. That was on one machine (Docker 29.5, linux/amd64). **PostgreSQL** is still an untested draft, and the UI was only tested against a DOM stub, not a real browser.
+- CI (GitHub Actions) runs lint and tests but does not build the Docker image yet.
 - The validation lab has been calibrated on **synthetic** data only. No real-world accuracy figure exists.

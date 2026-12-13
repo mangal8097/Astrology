@@ -17,10 +17,10 @@ code (with tests), what is only documented, and what is out of scope.
 | Retention limit with purge job | `api/store.py` | `test_retention_purge` |
 | Audit log of access (actor + action; no plaintext) | `api/store.py` | `test_erasure_cascades_and_is_audited` |
 | Forecast log holds no personal data (no place, coordinates, birth date) | `forecast/engine.py` | `test_forecast_payloads_in_log_hold_no_personal_data` |
-| Prediction log is append-only at the DB level (triggers) | `migrations/` | `test_db_prediction_log_is_append_only` |
+| Prediction log is append-only at the DB level (triggers) | `src/rishidrishti/api/migrations/` | `test_db_prediction_log_is_append_only` |
 | PII stripped before anything is sent to an LLM; outputs verified against the facts | `agents/llm.py` | `test_explain_never_sends_pii_to_provider`, grounding tests |
 | Errors return 422 with a message, never a stack trace | `api/app.py` | `test_api_validation_errors_are_422_without_stack_traces` |
-| UI built with DOM text nodes (no `innerHTML`); CSP, `nosniff`, `no-store` headers | `ui/`, `api/app.py` | `scripts/smoke_ui.py` |
+| UI built with DOM text nodes (no `innerHTML`); CSP, `nosniff`, `no-store` headers | `api/ui/`, `api/app.py` | `scripts/smoke_ui.py` |
 | Thread-safe DB access | `api/store.py` | `test_store_is_safe_under_concurrent_threads` |
 | Container: non-root, read-only filesystem, all capabilities dropped, loopback-only port | `Dockerfile`, `docker-compose.yml` | **not tested** (see below) |
 

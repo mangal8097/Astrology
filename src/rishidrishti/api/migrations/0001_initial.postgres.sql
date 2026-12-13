@@ -1,5 +1,5 @@
 -- RishiDrishti schema v1 (PostgreSQL 14+).
--- STATUS: written but NOT executed in this project's CI (no PostgreSQL available on the dev machine).
+-- STATUS: written but NOT executed: no PostgreSQL has been available. Only the SQLite twin is tested.
 -- It mirrors 0001_initial.sqlite.sql, which IS tested. Run against a scratch database first.
 CREATE TABLE IF NOT EXISTS schema_migrations (
     version     TEXT PRIMARY KEY,
