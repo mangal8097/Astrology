@@ -11,8 +11,9 @@ Conventions
 * Sidereal longitude: tropical - true ayanamsha (see ayanamsha.py).
 * Mercury..Saturn use system barycenters (DE440s ships no planet-centre segments for them);
   offset from planet centre is << 0.01 arcsec for these bodies.
-* Rahu/Ketu: 'mean' (Meeus ch.47 mean ascending node) or 'true' (osculating node of the
-  Moon's geocentric orbit computed from DE440s state vectors).
+* Rahu/Ketu: 'mean' (Meeus ch.47 mean ascending node, the default) or 'true' (instantaneous
+  osculating node of the Moon's geocentric orbit from DE440s state vectors, in the true ecliptic of
+  date; validated against Horizons - see tests/test_true_node_vs_horizons.py).
 * Uranus/Neptune/Pluto are not used in classical Jyotisha and are not provided.
 """
 from __future__ import annotations
@@ -25,7 +26,7 @@ from pathlib import Path
 
 import numpy as np
 from skyfield.api import Loader
-from skyfield.framelib import ecliptic_frame
+from skyfield.framelib import ecliptic_frame, ecliptic_J2000_frame
 
 from . import ayanamsha as aya
 from .models import BodyPosition, EphemerisInfo
@@ -136,28 +137,36 @@ def mean_node_longitude(jd_tt: float) -> float:
                    + T**3 / 467441.0 - T**4 / 60616000.0)
 
 
-def true_node_longitude(jd_ut: float) -> float:
-    """Osculating ascending node of the Moon's geocentric orbit, tropical longitude (deg).
-
-    Node direction = z_ecl x h, with h = r x v from the DE440s geocentric Moon state in the
-    J2000 ecliptic frame; longitude is then moved to the equinox of date by IAU2006 general
-    precession in longitude plus nutation in longitude. Approximation: the node is measured
-    on the J2000 ecliptic plane rather than the ecliptic of date (error is a small fraction
-    of an arcminute over the supported span); see docs/known_limitations.md.
-    """
-    ts = timescale()
-    t = ts.ut1_jd(jd_ut)
-    pos = _eph()["earth"].at(t).observe(_eph()["moon"])  # geometric (astrometric) vector
-    r = np.array(pos.frame_xyz(ecliptic_frame).au)
-    v = np.array(pos.frame_xyz_and_velocity(ecliptic_frame)[1].au_per_d)
-    # NB: ecliptic_frame here is J2000-ecliptic; rotate longitude to of-date by general
-    # precession in longitude (p_A) for the node longitude.
+def _moon_node(t, frame) -> float:
+    """Longitude (deg, 0-360) of the ascending node of the Moon's osculating geocentric orbit,
+    measured in `frame`. Geometric: the DE440s Moon state without light-time or aberration.
+    Node direction = z x h with h = r x v, i.e. (-h_y, h_x) in the frame's x-y plane."""
+    # (moon - earth).at(t) is the exact geometric vector. observe() would apply light-time, which
+    # shifts the node by up to ~20" because the 5-degree inclination amplifies direction errors ~11x.
+    pos = (_eph()["moon"] - _eph()["earth"]).at(t)
+    r = np.array(pos.frame_xyz(frame).au)
+    v = np.array(pos.frame_xyz_and_velocity(frame)[1].au_per_d)
     h = np.cross(r, v)
-    node = math.degrees(math.atan2(h[0], -h[1]))  # ascending node direction: (-h_y, h_x)
-    t_cy = (t.tt - 2451545.0) / 36525.0
-    p_a = (5028.796195 * t_cy + 1.1054348 * t_cy**2) / 3600.0  # IAU2006 general precession
-    lon = norm360(node + p_a + aya.nutation_in_longitude_deg(float(t.tt)))
-    return lon
+    return norm360(math.degrees(math.atan2(h[0], -h[1])))
+
+
+def _moon_node_j2000_ecliptic(t) -> float:
+    """Osculating node on the ecliptic of J2000. This is the quantity JPL Horizons reports as 'OM'
+    for the Moon, so it is the one tested directly (tests/test_true_node_vs_horizons.py)."""
+    return _moon_node(t, ecliptic_J2000_frame)
+
+
+def true_node_longitude(jd_ut: float) -> float:
+    """Osculating ascending node of the Moon's geocentric orbit, tropical longitude (deg), in
+    Skyfield's true ecliptic and equinox of date (so precession and nutation in longitude are
+    already included; nothing is added afterwards).
+
+    Not a 'true node' in the sense of any particular published table: it is the instantaneous,
+    geometric osculating node, which swings by roughly +-1.5 deg around the mean node. Software
+    differs in how it defines and smooths this. Validated against Horizons only through the
+    J2000-frame element plus an independent rotation (see the test); no Swiss Ephemeris comparison.
+    """
+    return _moon_node(timescale().ut1_jd(jd_ut), ecliptic_frame)
 
 
 def _true_node_with_speed(jd_ut: float, h: float = 0.05) -> tuple[float, float]:

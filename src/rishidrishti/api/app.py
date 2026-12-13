@@ -29,6 +29,7 @@ from ..chart.builder import ChartConfig, birth_time_sweep, build_chart
 from ..forecast.engine import PERIODS
 from ..knowledge.registry import Registry
 from ..rules.engine import load_seed_registry
+from ..validation import lab
 from .store import ConsentRequired, NotFound, Store
 
 
@@ -69,6 +70,30 @@ class AnalyzeIn(BaseModel):
     forecast_category: str | None = None
     forecast_period: str | None = None
     today: date | None = None
+
+
+LAB_MAX_PERSONS = 20
+LAB_MAX_EVENTS_PER_PERSON = 60
+LAB_MAX_CONTROLS = 300
+LAB_MAX_PERMUTATIONS = 5000
+LAB_MAX_SCORED_DATES = 4000  # ~8 ms each on the reference machine => roughly 30 s worst case
+
+
+class LabPersonIn(BaseModel):
+    pid: str = Field(min_length=1, max_length=64)
+    birth: BirthIn
+    events: list[EventIn] = Field(max_length=LAB_MAX_EVENTS_PER_PERSON)
+    window_start: date
+    window_end: date
+
+
+class LabIn(BaseModel):
+    persons: list[LabPersonIn] = Field(min_length=1, max_length=LAB_MAX_PERSONS)
+    categories: list[str] | None = Field(default=None, max_length=14)
+    n_controls: int = Field(default=120, ge=30, le=LAB_MAX_CONTROLS)
+    n_perm: int = Field(default=2000, ge=200, le=LAB_MAX_PERMUTATIONS)
+    seed: int = Field(default=0, ge=0, le=2**31)
+    alpha: float = Field(default=0.05, gt=0, lt=0.5)
 
 
 class RateLimiter:
@@ -123,7 +148,7 @@ def create_app(api_key: str | None, store: Store, registry: Registry | None = No
     def health():
         return {"status": "ok"}
 
-    ui_file = Path(__file__).resolve().parents[3] / "ui" / "index.html"
+    ui_file = Path(__file__).resolve().parent / "ui" / "index.html"  # package data: also found when installed
 
     @app.get("/", response_class=HTMLResponse, include_in_schema=False)
     def ui():
@@ -173,6 +198,42 @@ def create_app(api_key: str | None, store: Store, registry: Registry | None = No
             fc = (a.forecast_category, a.forecast_period) if a.forecast_category and a.forecast_period else None
             return run_pipeline(_birth_to_request(a.birth), query=a.query, events=evs or None, forecast=fc,
                                 today=a.today or date.today(), registry=reg, provider=TemplateProvider())
+        return guarded(run)
+
+    # ---- Mode E: research laboratory (retrospective hypothesis test; nothing is stored or learned)
+    @app.post("/v1/lab/run")
+    def lab_run(body: LabIn, _: str = Depends(auth)):
+        def run():
+            ids = [p.pid for p in body.persons]
+            if len(set(ids)) != len(ids):
+                raise ValueError("duplicate person ids")
+            persons = []
+            for p in body.persons:
+                if p.window_end <= p.window_start:
+                    raise ValueError(f"person '{p.pid}': window_end must be after window_start")
+                req = _birth_to_request(p.birth)
+                chart_ = build_chart(req.local, req.lat, req.lon, tz_name=req.tz_name,
+                                     utc_offset_hours=req.utc_offset_hours, config=req.config)
+                evs = tuple(LifeEvent(id=f"{p.pid}-{i}", category=e.category, description=e.description,
+                                      start=e.start, end=e.end, date_certainty=e.date_certainty)
+                            for i, e in enumerate(p.events))
+                persons.append(lab.Person(pid=p.pid, chart=chart_, events=evs,
+                                          window_start=p.window_start, window_end=p.window_end))
+            cost = lab.estimate_scored_dates(persons, body.categories, body.n_controls)
+            if cost > LAB_MAX_SCORED_DATES:
+                raise HTTPException(413, f"request would score {cost} dates; the limit is "
+                                         f"{LAB_MAX_SCORED_DATES}. Reduce persons, categories or n_controls.")
+            report = lab.run_lab(persons, body.categories, n_controls=body.n_controls, n_perm=body.n_perm,
+                                 seed=body.seed, alpha=body.alpha)
+            return {"report": report.model_dump(mode="json"),
+                    "settings": {"n_persons": len(persons), "categories": body.categories or "all with >=3 events",
+                                 "n_controls": body.n_controls, "n_perm": body.n_perm, "seed": body.seed,
+                                 "alpha": body.alpha, "dates_scored": cost},
+                    "mode": "E: research laboratory (retrospective)",
+                    "note": ("Retrospective test on supplied data only. Nothing was stored. Running many "
+                             "variants of this request and keeping the best one is p-hacking: the "
+                             "'n_hypotheses_tested' in the report counts only THIS request. A prospective "
+                             "test needs a pre-registered forecast log, not this endpoint.")}
         return guarded(run)
 
     @app.get("/v1/scripture/search")

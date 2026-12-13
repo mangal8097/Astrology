@@ -92,6 +92,12 @@ def test_hypothesis(person: Person, category: str, n_controls: int = 120, buffer
     if len(evs) < 3:
         raise ValueError(f"need >= 3 events of one category for a meaningful test, got {len(evs)}")
     ev_dates = [e.start for e in evs]
+    outside = [d for d in ev_dates if not person.window_start <= d <= person.window_end]
+    if outside:
+        # Controls are drawn only from the window, so events outside it would be compared against
+        # dates from a different period (and a different dasha/transit regime): a silent bias.
+        raise ValueError(f"{len(outside)} event(s) of '{category}' for person '{person.pid}' fall outside "
+                         f"the control window {person.window_start}..{person.window_end}")
     ctrl = sample_control_dates(person.window_start, person.window_end, ev_dates, n_controls,
                                 buffer_days, seed)
     es = [_score_at(person.chart, category, d) for d in ev_dates]
@@ -101,6 +107,18 @@ def test_hypothesis(person: Person, category: str, n_controls: int = 120, buffer
         person_id=person.pid, category=category, n_events=len(es), n_controls=len(cs),
         mean_event_score=sum(es) / len(es), mean_control_score=sum(cs) / len(cs),
         observed_diff=obs, p_value=p)
+
+
+def estimate_scored_dates(persons: list[Person], categories: list[str] | None, n_controls: int) -> int:
+    """Number of dates `run_lab` would score (the dominant cost, ~8 ms each). Mirrors run_lab's
+    selection rule exactly so a caller can refuse oversized requests before doing any work."""
+    total = 0
+    for person in persons:
+        for cat in categories or sorted({e.category for e in person.events}):
+            n = sum(e.category == cat for e in person.events)
+            if cat != "other" and n >= 3:
+                total += n + n_controls
+    return total
 
 
 def run_lab(persons: list[Person], categories: list[str] | None = None, *, n_controls: int = 120,

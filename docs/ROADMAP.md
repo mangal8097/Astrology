@@ -20,9 +20,9 @@ multi-agent pipeline, UI, migrations, deployment drafts.
 4. **More ayanamshas** (Raman, Krishnamurti, Fagan-Bradley need Newcomb-precession handling) and an
    independent check of the Lahiri implementation against Swiss Ephemeris output (blocked locally by an
    application-control policy).
-5. **Independent reference test for the true lunar node.**
+5. ~~Independent reference test for the true lunar node~~ - **done** (Horizons, `tests/test_true_node_vs_horizons.py`); it found and fixed a double-precession bug. Still open: comparison with Swiss Ephemeris output.
 6. **More vargas** (D16-D60), other house systems, graded drishti, Jaimini dashas/karakas, ashtakavarga.
-7. **Mode F comparative traditions** and **Mode E HTTP endpoints.**
+7. **Mode F comparative traditions.** Mode E now has `POST /v1/lab/run` (retrospective only). Still open: HTTP endpoints for the prospective half (forecast log, outcome recording, scoring) and any cross-request count of hypotheses tried (the endpoint is stateless, so repeated variants are invisible to it).
 8. **Dense-vector retrieval** and Sanskrit-aware tokenisation (only worthwhile once real text exists).
 9. **PostgreSQL runtime, job queue, CI configuration** (GitHub Actions or similar), Docker build in CI.
 10. **Birth-time rectification** with explicit overfitting controls (deliberately not implemented).
