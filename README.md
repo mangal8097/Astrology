@@ -44,7 +44,7 @@ src/rishidrishti/
   validation/  statistics, validation lab, outcome scoring, contradiction auditor
   agents/      nine-role orchestration, LLM abstraction (template / Ollama / OpenAI-compatible)
   api/         FastAPI app, SQLite store (encrypted, consent, retention), entry point
-src/rishidrishti/api/migrations/  SQLite (tested) and PostgreSQL (NOT executed) schemas
+src/rishidrishti/api/migrations/  SQLite schema (used by the app) and PostgreSQL schema (tested on 16.16; no app backend)
 src/rishidrishti/api/ui/  single-page chart viewer (served at /)
 docs/          architecture, limitations, policies, security
 samples/       generated outputs (synthetic people only)
@@ -54,6 +54,6 @@ samples/       generated outputs (synthetic people only)
 - **No scripture text is bundled and no rule has a verified citation.**
 - Only the Lahiri ayanamsha, whole-sign houses, and 8 divisional charts are implemented.
 - No dense-vector retrieval, no job queue, no PostgreSQL runtime.
-- **Docker**: the image builds, its tests pass, and the service was run hardened (read-only filesystem, no capabilities, non-root), checked for auth and for encrypted data surviving a restart. That was on one machine (Docker 29.5, linux/amd64). **PostgreSQL** is still an untested draft, and the UI was only tested against a DOM stub, not a real browser.
+- **Docker**: the image builds, its tests pass, and the service was run hardened (read-only filesystem, no capabilities, non-root), checked for auth and for encrypted data surviving a restart. That was on one machine (Docker 29.5, linux/amd64). The **PostgreSQL** schema was applied and tested on 16.16 (that found and fixed two defects), but the app has no Postgres backend: it uses SQLite only. The UI was only tested against a DOM stub, not a real browser.
 - CI (GitHub Actions) runs lint and tests but does not build the Docker image yet.
 - The validation lab has been calibrated on **synthetic** data only. No real-world accuracy figure exists.

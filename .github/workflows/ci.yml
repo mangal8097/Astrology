@@ -37,7 +37,13 @@ jobs:
         run: python -m ruff check src tests scripts
 
       - name: Test
-        run: python -m pytest -q
+        run: python -m pytest -q -rs
+
+      - name: Postgres migration tests must have actually run (not skipped)
+        run: |
+          out=$(python -m pytest tests/test_postgres_migration.py -q -rs -p no:cacheprovider)
+          echo "$out" | tail -5
+          echo "$out" | grep -q "passed" && ! echo "$out" | grep -qi "skipped"
 
   docker:
     # Guards against "tests pass from source but the installed package is broken": the `test` target

@@ -24,7 +24,7 @@ multi-agent pipeline, UI, migrations, deployment drafts.
 6. **More vargas** (D16-D60), other house systems, graded drishti, Jaimini dashas/karakas, ashtakavarga.
 7. **Mode F comparative traditions.** Mode E now has `POST /v1/lab/run` (retrospective only). Still open: HTTP endpoints for the prospective half (forecast log, outcome recording, scoring) and any cross-request count of hypotheses tried (the endpoint is stateless, so repeated variants are invisible to it).
 8. **Dense-vector retrieval** and Sanskrit-aware tokenisation (only worthwhile once real text exists).
-9. **PostgreSQL runtime, job queue, CI configuration** (GitHub Actions or similar), Docker build in CI.
+9. **PostgreSQL runtime** (a driver and a store backend; the schema itself is now tested on 16.16) and a **job queue**. Done: GitHub Actions CI with a Docker job.
 10. **Birth-time rectification** with explicit overfitting controls (deliberately not implemented).
 11. **Wire the rule engine into forecasts**, after measuring each rule's base rate.
 12. **Browser testing of the UI** (currently exercised only against a DOM stub).

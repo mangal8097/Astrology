@@ -11,3 +11,5 @@
 9. **Tests use 6 epochs x 7 bodies** (1950-2024) against Horizons, max error 0.13". This is not a global guarantee, e.g. nothing yet covers 1850-1950 or 2030-2150.
 10. Skyfield emits a NumPy 2.5 DeprecationWarning (upstream).
 11. **No astrological claim is made or validated in Phase 1.** There is no evidence in this project that astrological interpretation predicts events; Phase 5 is designed to test that, and to report a null result honestly.
+
+**PostgreSQL**: `0001_initial.postgres.sql` has been applied to a real PostgreSQL 16.16 (Docker) and tested (`tests/test_postgres_migration.py`: constraints, cascade, append-only triggers, hash-chain round trip). Running it found two real defects, both fixed: `TRUNCATE` could empty the 'append-only' prediction log, and a `JSONB` payload column rewrote numbers (`1e21` came back as `1000000000000000000000`) so the hash chain stopped verifying; the column is now `TEXT`. Not verified: other PostgreSQL versions, and anything beyond the schema. The application has no PostgreSQL driver or store backend and still uses SQLite.

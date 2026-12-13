@@ -111,7 +111,11 @@ def test_postgres_migration_mirrors_sqlite_tables():
     for table in ("profiles", "events", "audit_log", "prediction_log", "schema_migrations"):
         assert f"CREATE TABLE IF NOT EXISTS {table}" in lite and f"CREATE TABLE IF NOT EXISTS {table}" in pg
     assert "NOT EXECUTED" not in lite  # sanity
-    assert "NOT executed" in pg  # the postgres file honestly says it was never run here
+    # The status header must match reality: it was executed on PostgreSQL 16.16 (tests/test_postgres_migration.py),
+    # and it must still say what is NOT verified rather than claiming general PostgreSQL support.
+    header = pg.split("CREATE TABLE", 1)[0]
+    assert "executed against PostgreSQL 16.16" in header and "NOT verified" in header
+    assert "NOT executed" not in header  # the old, now-false claim
 
 
 # ------------------------------------------------------------------ llm grounding
